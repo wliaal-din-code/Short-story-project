@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+        :root {
+            --bg:       #fdfaf6;
+            --text:     #2b2b2b;
+            --accent:   #d97706;
+            --card-bg:  #ffffff;
+            --radius:   14px;
+            --shadow:   0 10px 25px rgba(0,0,0,.08);
+            --maxw:     1000px;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg:       #1a1a1a;
+                --text:     #f5f5f5;
+                --accent:   #fbbf24;
+                --card-bg:  #262626;
+            }
+        }
+
+        body {
+            font-family: 'Georgla',serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: var(--accent);
+            color: white;
+        }
+        
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+        nav {
+            margin-top: 1rem;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 0.5rem;
+            text-decoration: underline;
+        }
+
+        main {
+            max-width: var(--maxw);
+            margin: auto;
+            padding: 2rem 1rem;
+            display: grid;
+            gap: 2rem;
+        }
+
+        .movie-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,.15);
+        }
+
+        .movie-thumb {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .movie-content {
+            padding: 1.5rem;
+        }
+
+        .movie-title {
+            font-size: 1.5;
+            margin-top: 0.75rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .movie-excerpt {
+            margin-bottom: 1rem;
+        }
+
+        .read-more {
+            color: var(--accent);
+            font-weight: bold;
+            text-decoration: none;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.3s;
+        }
+        .read-more:hover { border-color: var(--accent); }
+
+        dialog {
+            width: 90%;
+            max-width: 700px;
+            border: none;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            background: var(--card-bg);
+            color: var(--text);
+            padding: 2rem;
+            text-align: left;
+            position: relative;
+        }
+
+        dialog img {
+            width: 400px;
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto 1rem;
+            border-radius: var(--radius);
+        }
+
+        dialog h2 {
+            margin: 0.25rem 0 0.75rem;
+            line-height: 1.3;
+        }
+
+        dialog p {
+            margin: 0 0 1rem;
+        }
+        dialog::backdrop {
+            background: rgba(0,0,0,.05);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--accent);
+            cursor: pointer;
+            position: relative;
+            right: 1rem;
+            top: 1rem;
+        }
+
+        @media print {
+            @page { margin: 16mm; }
+            * { -webkit-print-color-adjust: exact; print-color-adjust: exact;}
+
+            html, body { height: auto !important; overflow: visible !important;}
+
+            body:has(dialog[open]) > :not(dialog[open]) {display: none !important;}
+
+            dialog:not([open]) {display: none !important;}
+
+            dialog[open] {
+                display: block !important;
+                position: static !important;
+                inset: auto !important;
+                transform: none !important;
+                width: auto !important;
+                max-width: none !important;
+                height: auto !important;
+                max-height: none !important;
+                overflow: visible !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+                background: var(--card-bg) !important;
+            }
+
+             dialog[open]::backdrop {display: none !important;}
+
+            .close-btn,
+            .read-more,
+            nav { display: none !important;}
+
+            h1,h2,img { break-inside: avoid; page-break-inside: avoid;}
+            p,li { orphans: 3; widows: 3;}
+
+            .story-thumb { height: auto !important;}
+
+            * { scrollbar-width: none !important;}
+            *::-webkit-scrollbar {display: none !important;}
+        }
+    </style>
+</head>
+<bodyلا>
+    <header>
+        <h1>Movie Summary Showcase</h1>
+        <p>Immerse yourself in movie summaries.</p>
+        
+        <nav>
+            <a href="#" onclick="document.getElementById('movie1').showModal(); return false">Summary of the movie "Joker"</a>
+            <a href="#" onclick="document.getElementById('movie2').showModal(); return false">Summary of the movie "The Godfather"</a>
+            <a href="#" onclick="document.getElementById('movie3').showModal(); return false">Summary of the movie "Titanic"</a>
+        </nav>
+    </header>
+    
+    <main>
+        <article class="movie-card">
+            <img src="image/sd.jpg" alt=" movie Joker" class="movie-thumb">
+            <div class="movie-content">
+                <h2 class="movie-title">
+                    <p class="movie-excerpt">
+                        Arthur Fleck lives in Gotham City as a failed comedian suffering from mental health issues.
+                    </p>
+                    <a href="#" class="read-more" onclick="document.getElementById('movie1').showModal(); return false">Read More</a>
+                </h2>
+            </div>
+        </article>
+
+        <article class="movie-card">
+            <img src="image/The Godfather.jpg" alt="The Godfather">
+            <div class="movie-content">
+                <h2 class="movie-title">
+                    <p class="movie-excerpt">
+                       The story begins in the home of Vito Corleone, the leader of a powerful New York mafia family.
+                    </p>
+                    <a href="#" class="read-more" 
+                    onclick="document.getElementById('movie2').showModal(); return false">Read More</a>
+                </h2>
+            </div>
+        </article>
+
+        <article class="movie-card">
+            <img src="image/Titanic.jpg" alt="Titanic">
+            <div class="movie-content">
+                <h2 class="movie-title">
+                    <p class="movie-excerpt">
+                        Arthur Fleck lives in Gotham City as a failed comedian suffering from mental health issues.
+                    </p>
+                    <a href="#" class="read-more"
+                    onclick="document.getElementById('movie3').showModal(); return false">Read More</a>
+                </h2>
+            </div>
+        </article>
+
+        <dialog id="movie1" aria-labelledby="movie1-title">
+            <button class="close-btn" onclick="this.parentElement.close()" aria-label="Close Movie">✕</button>
+            <img src="image/Joker.jpg" alt="The Joker">
+            <h2 id="movie1-title">Summary of the movie "Joker"</h2>
+            <p><em>
+                Arthur Fleck lives in Gotham City as a failed comedian suffering from mental health issues.
+            </em></p>
+            <p>He works as a clown for hire but is constantly mocked and assaulted.</p>
+            <p>He suffers from involuntary laughter due to a neurological condition.</p>
+            <p>He dreams of fame and recognition but faces societal neglect.</p>
+            <p>He is cut off from treatment and psychological support due to funding cuts.</p>
+            <p>He is attacked on a train by three wealthy young men.</p>
+            <p>He kills them in self-defense, sparking a rebellion in the city.</p>
+            <p>The incident ignites a popular revolt against the rich and corruption.</p>
+            <p>Arthur discovers secrets about his family that further exacerbate his turmoil.</p>
+            <p>He gradually transforms from a broken man into a violent figure.</p>
+            <p>He appears on a talk show hoping for recognition.</p>
+            <p>But he kills the host on live television.</p>
+            <p>Riots and chaos erupt in the streets.</p>
+            <p>Arthur finally stands up in the crowd, becoming the Joker.</p>
+        </dialog>
+
+        <dialog id="movie2" aria-labelledby="movie2-title">
+            <button class="close-btn" onclick="this.parentElement.close()" aria-label="Close Movie">✕</button>
+            <img src="image/The Godfather.jpg" alt="The Godfather">
+            <h2 id="movie2-title">Summary of the movie "The Godfather"</h2>
+            <p><em>
+                The story begins in the home of Vito Corleone, the leader of a powerful New York mafia family.
+            </em></p>
+            <p>Vito is a respected man known as "The Godfather," who helps anyone who asks him for a favor.</p>
+            <p>His son, Michael, is a former police officer, trying to distance himself from the family's criminal world.</p>
+            <p>A rival family offers Vito a role in the drug trade, but he refuses.</p>
+            <p>An assassination attempt on Vito fails, but it puts the family in great danger.</p>
+            <p>The eldest son, Sonny, takes over and becomes more impulsive.</p>
+            <p>Michael is forced to intervene to protect his father and kills two of the family's enemies.</p>
+            <p>Michael flees to Sicily, where he marries, but his wife is killed in an explosion.</p>
+            <p>In New York, the family continues to struggle with other gangs.</p>
+            <p>Sonny is killed in a bloody ambush, weakening the family's position.</p>
+            <p>Michael returns and assumes the responsibility of becoming his father's successor.</p>
+            <p>Vito gradually retires and dies in his garden with his grandson.</p>
+            <p>Michael carries out a plan to eliminate all his rivals in a single day.</p>
+            <p>The movie ends with Michael sitting in his father's place, having become the new Godfather.</p>
+        </dialog>
+
+        <dialog id="movie3" aria-labelledby="movie3-title">
+            <button class="close-btn" onclick="this.parentElement.close()" aria-label="Close Movie">✕</button>
+            <img src="image/Titanic.jpg" alt="Titanic">
+            <h2 id="movie3-title">Summary of the movie "Titanic"</h2>
+            <p><em>
+                The story begins with old Rose reminiscing about the Titanic.
+            </em></p>
+            <p>Young Rose boards the ship with her wealthy fiancé, Cal, and her domineering mother.</p>
+            <p>Jack, a poor young man, wins a ticket to travel on the Titanic by chance.</p>
+            <p>Jack meets Rose when he saves her from a suicide attempt.</p>
+            <p>A love affair develops between them despite the vast class gaps.</p>
+            <p>Cal tries to control Rose and treats Jack as a mere passerby.</p>
+            <p>Jack paints a portrait of Rose in an unforgettable, iconic scene.</p>
+            <p>On the night of the Rising Sun, the ship collides with a massive iceberg.</p>
+            <p>Panic and chaos ensues as the Titanic gradually sinks into the ocean.</p>
+            <p>Lifeboats are lowered, but there aren't enough room for everyone.</p>
+            <p>Rose refuses to leave Jack and stays with him until the end.</p>
+            <p>The two dive into the cold waters after the ship splits.</p>
+            <p>Jack sacrifices himself to keep Rose on a floating piece of wood.</p>
+            <p>Rose survives alone, but Jack's memory lives on forever.</p>
+        </dialog>
+    </main>
+</body>
+</html>
